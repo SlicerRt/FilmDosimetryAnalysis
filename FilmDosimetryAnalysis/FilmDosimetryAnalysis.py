@@ -68,12 +68,12 @@ class FilmDosimetryAnalysisSlicelet(VTKObservationMixin):
     self.parent.setLayout(qt.QHBoxLayout())
 
     self.layout = self.parent.layout()
-    self.layout.setMargin(0)
+    self.layout.setContentsMargins(0, 0, 0, 0)
     self.layout.setSpacing(0)
 
     self.sliceletPanel = qt.QFrame(self.parent)
     self.sliceletPanelLayout = qt.QVBoxLayout(self.sliceletPanel)
-    self.sliceletPanelLayout.setMargin(4)
+    self.sliceletPanelLayout.setContentsMargins(4, 4, 4, 4)
     self.sliceletPanelLayout.setSpacing(0)
     self.layout.addWidget(self.sliceletPanel,1)
 
@@ -174,7 +174,7 @@ class FilmDosimetryAnalysisSlicelet(VTKObservationMixin):
     self.step1_performCalibrationButton.disconnect('clicked()', self.onPerformCalibrationButton)
     self.step2_loadNonDicomDataButton.disconnect('clicked()', self.onLoadImageFilesButton)
     self.step2_showDicomBrowserButton.disconnect('clicked()', self.onDicomLoad)
-    self.step2_experimentalFilmSliceOrientationComboBox.disconnect('currentIndexChanged(QString)', self.onExperimentalFilmSliceOrientationChanged)
+    self.step2_experimentalFilmSliceOrientationComboBox.disconnect('currentTextChanged(QString)', self.onExperimentalFilmSliceOrientationChanged)
     self.step2_experimentalFilmSlicePositionSpinBox.disconnect('valueChanged(double)', self.onExperimentalFilmSlicePositionChanged)
     self.step2_experimentalFilmSpacingLineEdit.disconnect('textChanged(QString)', self.onExperimentalFilmSpacingChanged)
     self.step2_loadExperimentalDataCollapsibleButton.disconnect('contentsCollapsed(bool)', self.onStep2_loadExperimentalDataCollapsed)
@@ -505,7 +505,7 @@ class FilmDosimetryAnalysisSlicelet(VTKObservationMixin):
     self.step2_experimentalFilmSliceOrientationComboBox.addItem(SAGITTAL)
     self.step2_experimentalFilmSlicePositionWidgetLayout = qt.QHBoxLayout(self.step2_experimentalFilmSlicePositionWidget)
     self.step2_experimentalFilmSlicePositionWidgetLayout.spacing = 4
-    self.step2_experimentalFilmSlicePositionWidgetLayout.margin = 0
+    self.step2_experimentalFilmSlicePositionWidgetLayout.setContentsMargins(0, 0, 0, 0)
     self.step2_experimentalFilmSlicePositionWidgetLayout.addWidget(self.step2_experimentalFilmSlicePositionSpinBox)
     self.step2_experimentalFilmSlicePositionWidgetLayout.addWidget(self.step2_experimentalFilmSliceOrientationLabel)
     self.step2_experimentalFilmSlicePositionWidgetLayout.addWidget(self.step2_experimentalFilmSliceOrientationComboBox)
@@ -541,7 +541,7 @@ class FilmDosimetryAnalysisSlicelet(VTKObservationMixin):
     self.step2_showDicomBrowserButton.connect('clicked()', self.onDicomLoad)
     self.step2_experimentalFilmSpacingLineEdit.connect('textChanged(QString)', self.onExperimentalFilmSpacingChanged)
     self.step2_experimentalFilmSlicePositionSpinBox.connect('valueChanged(double)', self.onExperimentalFilmSlicePositionChanged)
-    self.step2_experimentalFilmSliceOrientationComboBox.connect('currentIndexChanged(QString)', self.onExperimentalFilmSliceOrientationChanged)
+    self.step2_experimentalFilmSliceOrientationComboBox.connect('currentTextChanged(QString)', self.onExperimentalFilmSliceOrientationChanged)
     self.step2_loadExperimentalDataCollapsibleButton.connect('contentsCollapsed(bool)', self.onStep2_loadExperimentalDataCollapsed)
 
   #------------------------------------------------------------------------------
